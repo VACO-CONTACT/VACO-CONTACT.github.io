@@ -102,8 +102,9 @@
 
   .hero .venue {
     margin: 20px 0 0;
-    color: var(--muted);
+    color: #000;
     font-size: 1rem;
+    font-weight: 700;
     letter-spacing: 0.02em;
   }
 
@@ -153,23 +154,11 @@
 
   .btn:active { transform: translateY(0); }
 
-  /* non-interactive "coming soon" variant */
-  .btn.is-soon {
-    background: #fff;
+  .release-note {
+    margin: 12px 0 0;
     color: var(--muted);
-    border: 1px solid var(--rule);
-    box-shadow: none;
-    cursor: default;
+    font-size: 0.875rem;
   }
-
-  .btn.is-soon:hover,
-  .btn.is-soon:focus-visible {
-    background: #fff;
-    transform: none;
-    box-shadow: none;
-  }
-
-  .btn .soon { margin-left: 3px; font-size: 0.8rem; color: #9aa0aa; }
 
   /* ---------- figures ---------- */
   .figure { margin: 52px auto 0; text-align: center; }
@@ -370,7 +359,7 @@
     </p>
     <p class="contrib">* Equal contribution. &dagger; Corresponding author.</p>
 
-    <p class="venue">arXiv preprint</p>
+    <p class="venue">AAAI 2027</p>
 
     <p class="tldr">
       <strong>TL;DR</strong> &mdash; A shared contact query never learns where a vertex sits in the
@@ -378,8 +367,6 @@
       as a single feed-forward pass.
     </p>
 
-    <!-- TODO: Paper currently points at the arXiv PDF; swap in a camera-ready PDF when available.
-         The Code button is a non-interactive "coming soon" placeholder. -->
     <nav class="links" aria-label="Paper links">
       <a class="btn" href="https://arxiv.org/pdf/2611.17755" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2.5L18.5 9H14V4.5zM8 13h8v1.8H8V13zm0 4h8v1.8H8V17zm0-8h3v1.8H8V9z"/></svg>
@@ -391,11 +378,12 @@
         arXiv
       </a>
 
-      <span class="btn is-soon" aria-disabled="true">
+      <a class="btn" href="https://github.com/aim-uofa/VACO" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
-        Code<span class="soon">&middot; coming soon</span>
-      </span>
+        GitHub
+      </a>
     </nav>
+    <p class="release-note">The repository currently contains the README. Source code and pretrained checkpoints are pending release.</p>
   </header>
 
   <!-- ================= abstract ================= -->
@@ -595,7 +583,7 @@
   <!-- ================= bibtex ================= -->
   <section id="bibtex">
     <h2>BibTeX</h2>
-    <!-- TODO: switch to the proceedings entry (booktitle, year) once the venue is final. -->
+    <!-- TODO: switch to the proceedings entry (booktitle, year) once the proceedings citation is available. -->
     <pre class="bib">@article{vaco2026,
   title   = {VACO: Vertex-Aligned Decoding for Dense Hand Contact
              Estimation from a Single Image},
